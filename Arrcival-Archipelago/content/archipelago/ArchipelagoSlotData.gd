@@ -34,7 +34,7 @@ var defaultSpeedValue: int = 100
 var miningBonusValue: int = 5
 var speedBonusValue: int = 5
 var relicDeathLink: bool = false
-
+var clearingSendsCheck: bool = false
 
 func reset() -> void:
 	seedNumber = 0
@@ -62,6 +62,7 @@ func reset() -> void:
 	miningBonusValue = 5
 	speedBonusValue = 5
 	relicDeathLink = false
+	clearingSendsCheck = false
 
 func apply(raw_slot_data: Dictionary) -> void:
 	reset()
@@ -121,6 +122,8 @@ func apply(raw_slot_data: Dictionary) -> void:
 		speedBonusValue = int(raw_slot_data["movementBonus"])
 	if raw_slot_data.has("relicDeath"):
 		relicDeathLink = bool(raw_slot_data["relicDeath"])
+	if raw_slot_data.has("clearingSendsCheck"):
+		clearingSendsCheck = bool(raw_slot_data["clearingSendsCheck"])
 
 func is_relic_hunt() -> bool:
 	return progressionType == PROGRESSION_TYPE.RELIC_HUNT

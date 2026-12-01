@@ -11,7 +11,9 @@ func hit_tile(tile, dir):
     tilePunchCount = min(tilePunchCount + punch_value, float(Data.of(playerId + ".keeper4.maxSpeedupAtPunches")))
 
     # Archipelago bonus
-    damage *= GameWorld.archipelago.get_mining_multiplier()
+    if not GameWorld.archipelago.is_relic_hunt():
+        var multiplier = GameWorld.archipelago.get_mining_multiplier()
+        damage *= multiplier
 
     if is_multiplayer_authority():
         tile.hit(dir, damage, teamId, techId)
@@ -33,10 +35,10 @@ func hit_tile(tile, dir):
     if is_multiplayer_authority():
         synchronizer.network_rpc(playSoundsAndSparks.bind(tile.coord, tile.health, tile.max_health, tile.type, tile.hardness), true)
 
-
 func currentSpeed() -> float:
     var speed = super.currentSpeed()
     if not GameWorld.archipelago.is_relic_hunt():
-        speed *= GameWorld.archipelago.get_speed_multiplier()
+        var multiplier = GameWorld.archipelago.get_speed_multiplier()
+        speed *= multiplier
 
     return speed

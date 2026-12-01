@@ -2,6 +2,7 @@ class_name ArchipelagoAssignmentManager
 
 const CONSTARRC: GDScript = preload("res://mods-unpacked/Arrcival-Archipelago/Consts.gd")
 const ArchipelagoAssignmentProgression = preload("res://mods-unpacked/Arrcival-Archipelago/content/archipelago/ArchipelagoAssignmentProgression.gd")
+const ArchipelagoLocationManager = preload("res://mods-unpacked/Arrcival-Archipelago/content/archipelago/ArchipelagoLocationManager.gd")
 const ArchipelagoSlotData = preload("res://mods-unpacked/Arrcival-Archipelago/content/archipelago/ArchipelagoSlotData.gd")
 
 const LOCATION_FIRST_ASSIGNMENT_ID: int = 4243030
@@ -65,6 +66,10 @@ func complete(assignment_name: String, is_challenge: bool) -> bool:
 		send_check.call(LOCATION_FIRST_ASSIGNMENT_ID + assignment_id)
 		if is_challenge:
 			send_check.call(LOCATION_CHALLENGE_FIRST_ASSIGNMENT_ID + assignment_id)
+		if slot_data.clearingSendsCheck:
+			var first_treasure_id := ArchipelagoLocationManager.LOCATION_FIRST_CHAMBER_ASYNC_ID + assignment_id
+			send_check.call(first_treasure_id)
+			send_check.call(first_treasure_id + ArchipelagoLocationManager.ASSIGNMENTS_AMOUNT)
 		if not slot_data.challengeMode:
 			progression.mark_assignment_checked(assignment_name)
 		if slot_data.challengeMode and is_challenge:

@@ -20,15 +20,15 @@ func _init(modLoader = ModLoader):
 	loadExtension(ext_dir, "IntroStage.gd")
 	loadExtension(ext_dir, "Keeper1.gd")
 	loadExtension(ext_dir, "Keeper2.gd")
-	#loadExtension(ext_dir, "Keeper4.gd") # Could not resolve class?
+	loadExtension(ext_dir, "Keeper4.gd")
 	loadExtension(ext_dir, "Kunai.gd")
 	loadExtension(ext_dir, "LevelStage.gd")
 	loadExtension(ext_dir, "Map.gd")
 	loadExtension(ext_dir, "MapData.gd")
 	loadExtension(ext_dir, "Monsters.gd")
 	loadExtension(ext_dir, "MultiplayerLoadoutStage.gd")
-	#loadExtension(ext_dir, "PauseMenu.gd") # Could not resolve class?
-	#loadExtension(ext_dir, "Pinball.gd")
+	loadExtension(ext_dir, "PauseMenu.gd")
+	loadExtension(ext_dir, "Pinball.gd")
 	loadExtension(ext_dir, "RelicDropPoint.gd")
 	loadExtension(ext_dir, "Relichunt.gd")
 	loadExtension(ext_dir, "RunFinishedPopup.gd")
