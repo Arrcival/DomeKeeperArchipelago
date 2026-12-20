@@ -10,9 +10,12 @@ func init():
 	super.init()
 	if not archipelago.upgrade_received.is_connected(_on_archipelago_upgrade_received):
 		archipelago.upgrade_received.connect(_on_archipelago_upgrade_received)
-	# prevent randomizer to be on something the user hasn't unlocked
-	# bruteforce unlock everything :/
+	# Bypass progression locks for the randomizer, but preserve DLC restrictions.
 	unlockEverything()
+	if not Platform.purchased_keeper_dlc():
+		update_keeper_dlc(false)
+		# Refresh the unlock state used by the loadout and saved-selection fallback.
+		unlocks.update()
 
 	upgradeBought.connect(_on_upgrade_bought)
 

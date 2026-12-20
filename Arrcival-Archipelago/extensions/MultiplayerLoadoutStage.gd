@@ -47,7 +47,6 @@ func onKeepersChanged() -> void:
 	if GameWorld.archipelago.is_relic_hunt():
 		desactivate_modifiers()
 
-
 func fillGameModes():
 	super.fillGameModes()
 
@@ -110,7 +109,6 @@ func manage_assignments():
 		if GameWorld.archipelago.isGADone(assignment.id):
 			assignment.makeVisibleAP()
 
-
 func desactivate_keepers(keeper_selected: int):
 	if not GameWorld.archipelago.is_relic_hunt():
 		return
@@ -154,7 +152,6 @@ func desactivate_modifiers():
 func desactivate_children_loadout_choices(container: Node):
 	var children: Array[Node] = container.get_children()
 	desactivate_loadout_choices(children)
-
 
 func desactivate_loadout_choices(loadoutChoices: Array[Node]):
 	for child in loadoutChoices:
